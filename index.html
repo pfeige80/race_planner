@@ -80,9 +80,22 @@ button.red{background:var(--red)}button:disabled{opacity:.5;cursor:default}
 .foot{color:var(--soft);font-size:14px;margin:0;padding-block:24px;max-width:none}
 .bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(5vw,16px);z-index:5}.bar .in{display:flex;gap:10px;align-items:center;justify-content:flex-end}#msg{flex:1;font-size:15px;line-height:1.25}
 button.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn2{position:relative;background:var(--navy);color:#fff;font-weight:600;border-radius:6px;min-height:46px;padding:11px 18px;cursor:pointer}.btn2 input:not([type=radio],[type=checkbox]){position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}.btn2:focus-within{outline:3px solid var(--regular);outline-offset:2px}
+:root[data-theme=dark] .btn2{box-shadow:inset 0 0 0 1px #ffffff55}
+#impMsg:empty{display:none}#impMsg{margin:14px 0 0;font-weight:500}.small{font-size:14px;margin:12px 0 0}
+#runsBand{border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line);margin-top:0}details:first-of-type{margin-top:24px}details+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:12px 0}details ol{margin:0;padding-left:22px;max-width:68ch}
+#fit dl{display:grid;grid-template-columns:repeat(4,auto);gap:12px 28px;margin:24px 0 0}#fit dt{font-size:14px;color:var(--soft)}#fit dd{margin:0;font:700 32px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}#fit dd small{font:400 14px Barlow,Arial,sans-serif}
+.advice{background:var(--tint);border-radius:6px;padding:16px 20px;margin-top:20px}.advice p{margin:6px 0 0}.advice .row{margin-top:14px}
+#now{margin-bottom:4px}
+.st{background:none;color:var(--soft);min-height:40px;padding:4px 0;font-size:15px;font-weight:600;text-align:left;display:flex;align-items:center;gap:8px}.st::before{content:"";flex:none;width:16px;height:16px;border:2px solid currentColor;border-radius:50%}
+.st.done{color:light-dark(#1b6e3c,#7fd19d)}.st.done::before{background:currentColor}.st.short{color:var(--body)}.st.short::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.st.missed{color:var(--speed)}.st.missed::before{border-radius:2px;height:0;border-width:0 0 3px}
+.also{font-size:15px;color:var(--soft);margin:6px 0 0}
+#chart a.now{color:var(--ink);font-weight:700}#chart div{display:flex;align-items:flex-end;gap:2px}#chart div i{flex:1}#chart i.ran{background:light-dark(#1b6e3c,#7fd19d)}
 @media(max-width:860px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}#weeks,#moves{grid-template-columns:minmax(0,1fr)}#paces{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.lanes{opacity:.4}.top{grid-template-columns:minmax(0,1fr);gap:18px}.bib{padding:20px 16px 16px}.bib strong{font-size:72px}.fields{gap:14px 12px}.fields>label,.week th{font-size:14px}.levels{grid-template-columns:minmax(0,1fr);gap:8px}.levels span{padding:9px 14px}
-.bar .in{flex-wrap:wrap}#msg{flex:1 0 100%}#msg:empty{display:none}.bar button{flex:1;padding:8px 10px;white-space:nowrap}body{padding-bottom:104px}}
+@media(max-width:600px){#fit dl{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes{opacity:.4}.top{grid-template-columns:minmax(0,1fr);gap:18px}.bib{padding:20px 16px 16px}.bib strong{font-size:72px}.fields{gap:14px 12px}.fields>label,.week th{font-size:14px}.levels{grid-template-columns:minmax(0,1fr);gap:8px}.levels span{padding:9px 14px}
+.bar .in{flex-wrap:wrap}#msg{flex:1 0 100%}#msg:empty{display:none}.bar button{flex:1 1 auto;padding:8px 8px;white-space:nowrap}body{padding-bottom:104px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .backup{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.backup button,.btn{background:#ffffff1f;color:#fff;font-weight:600;min-height:46px;border-radius:6px;padding:10px 18px;position:relative;cursor:pointer}
@@ -127,9 +140,19 @@ header.band{padding-top:calc(clamp(28px,4vw,56px) + env(safe-area-inset-top,0px)
   <div id="notes"></div>
 </div></section>
 <section class="band dark" id="savedBand"><div class="in"><h2>Saved plans</h2><p id="savedInfo"></p><ul id="saved"></ul></div></section>
+<section class="band" id="runsBand"><div class="in"><h2>Your runs</h2>
+  <p>Open files that you exported from Garmin or Strava. The planner fills in your fitness, marks your workouts and checks whether the coming weeks still fit.</p>
+  <div class="row"><label class="btn2"><span id="impText">Import run files</span><input type="file" id="imp" multiple></label><button type="button" class="ghost" id="runsDel" hidden>Remove imported runs</button></div>
+  <p id="impMsg" role="status"></p>
+  <div id="fit"></div>
+  <details><summary>How to export from Garmin</summary><ol><li>Open connect.garmin.com in a browser, best on a computer, and go to Activities.</li><li>Scroll down until all the runs you need are loaded. Only loaded activities are exported.</li><li>Choose Export CSV and open that file here.</li></ol><p>For your fastest 5K and 10K inside a longer run, also open that single activity, choose Export Original or Export TCX in its gear menu, and import the file.</p></details>
+  <details><summary>How to export from Strava</summary><ol><li>Open strava.com in a browser. The app cannot export.</li><li>For all runs, go to Settings, My Account, Download your account, Get Started, and press only Request download. Strava emails you a zip file, often after a few hours. Open the whole zip here.</li><li>For one run, open the activity and choose Export Original or Export GPX in its menu.</li></ol><p>That Strava page also offers to delete your account. You do not need that part.</p></details>
+  <p class="hint small">Files are read on your device. Only the date, distance, time and fastest 5K and 10K of each activity are kept, never your route.</p>
+</div></section>
 <section class="band" id="planBand"><div class="in">
   <h2 id="planTitle"></h2>
   <p id="planSub"></p>
+  <button type="button" class="ghost" id="now" hidden>Go to this week</button>
   <div id="chart" class="scroll"></div>
   <dl id="paces"></dl>
   <div id="weeks"></div>
@@ -600,17 +623,22 @@ function paces(s){
   // Fit the endurance curve through the runner's own two paces, then extend it to the race distance.
   const k = clamp(Math.log2(2*s.p10/s.p5), 1.03, 1.15);
   const est = s.p10*Math.pow(s.dist/10, k-1), race = s.goal > 0 ? s.goal : est;   // the planned pace wins over the estimate
-  return { est, race, planned: s.goal > 0, easy:[s.p10*1.18, s.p10*1.32], long:[s.p10*1.2, s.p10*1.35], tempo:s.p10*1.03, k5:s.p5, fast:s.p5*.96, time:race*s.dist };
+  return { est, race, planned: s.goal > 0, easy:[s.p10*1.18, s.p10*1.32], long:[s.p10*1.2, s.p10*1.35], tempo:s.p10*1.03, k5:s.p5, k10:s.p10, fast:s.p5*.96, time:race*s.dist };
 }
 
-/* s.week: seven strings, Monday first, each four flags: speed, regular, long, body. */
+/* s.adj: later corrections [{ from:date, long?:km, p5?, p10? }]. Each one changes only the days from its date on.
+   s.week: seven strings, Monday first, each four flags: speed, regular, long, body. */
 function buildPlan(s){
-  const P = paces(s), D = s.dist, mi = s.unit==='mi', U = mi ? MI : 1, u = mi ? 'mi' : 'km';
+  const D = s.dist, mi = s.unit==='mi', U = mi ? MI : 1, u = mi ? 'mi' : 'km';
   const start = toDay(s.start), race = toDay(s.race);
+  const adj = (s.adj||[]).filter(a => toDay(a.from) > start && toDay(a.from) <= race).sort((a,b) => a.from < b.from ? -1 : 1);
+  // Version k of the plan has the first k corrections in it. A day uses the version that was current on that day.
+  const Ps = [paces(s)]; for (const a of adj){ const b = Ps.at(-1); Ps.push(paces({ ...s, p5:a.p5||b.k5, p10:a.p10||b.k10 })); }
+  let P = Ps[0];
   const rnd = km => Math.max(1, Math.round(km/U*2)/2)*U;
   const show = km => { const v = Math.round(km/U*10)/10; return v+' '+u; };
   const pc = p => mmss(p*U), pcu = p => pc(p)+'/'+u, rg = r => pc(r[0])+' to '+pcu(r[1]);
-  const finLabel = P.planned ? 'Planned finish' : 'Estimated finish';
+  const finLabel = s.goal > 0 ? 'Planned finish' : 'Estimated finish';
   const mid = r => (r[0]+r[1])/2;
 
   /* Blocks are seven days long and counted back from the race (block 0 = the last six days and race day). */
@@ -618,29 +646,32 @@ function buildPlan(s){
   const taper = Math.min(D > 25 ? 2 : 1, Math.max(0, W-2));
   const R = Math.max(0, W-1-taper);
   const target = interp(D, [[1,6],[5,10],[10,15],[21.1,19],[42.2,32],[50,36],[100,45]]);
-  const cap = (D > 25 ? 210 : 150)*60/mid(P.long);
-  const peak = Math.min(cap, Math.max(target, Math.min(s.longest, target*1.3)));
   const isCut = i => i > 1 && (R-1-i) % 4 === 3;
-  const blocks = [];
+  const progress = k => {
+  const blocks = [], cap = (D > 25 ? 210 : 150)*60/mid(Ps[k].long), peak = Math.min(cap, Math.max(target, Math.min(s.longest, target*1.3)));
+  const reset = i => adj.slice(0,k).filter(a => a.long && W-1-Math.floor((race-toDay(a.from))/7) === i).at(-1)?.long;
   let L = Math.min(s.longest, peak);
-  const first = L;
   for (let i = 0; i < R; i++){
-    const cut = isCut(i);
-    if (i > 0 && !cut){
+    const cut = isCut(i), to = reset(i);
+    if (to) L = Math.min(to, peak);
+    else if (i > 0 && !cut){
       let left = 0; for (let j = i; j < R; j++) if (!isCut(j)) left++;
       L = Math.min(peak, L + Math.min(Math.max(1, L*.1), (peak-L)/left));
     }
     const f = R > 1 ? i/(R-1) : 1;
     blocks.push({ long: cut ? L*.75 : L, f, cut, phase: cut ? 'Recovery' : f < .35 && R > 3 ? 'Base' : f < .72 && R > 2 ? 'Build' : 'Peak' });
   }
-  const top = L;
+  let top = L; for (let i = R; i < W; i++) top = Math.min(top, reset(i) || top);
   const tf = taper === 2 ? [.65,.4] : [D > 15 ? .6 : .7];
   for (let i = 0; i < taper; i++) blocks.push({ long: top*tf[i], f:1, taper:true, phase:'Taper' });
   blocks.push({ long: top*.35, f:1, final:true, phase:'Race week' });
+  return { blocks, top, cap };
+  };
+  const Vs = Ps.map((_,k) => progress(k)); let { blocks, top, cap } = Vs[0];
   const blockOf = d => blocks[W-1-Math.floor((race-d)/7)];
 
   /* Speed sessions */
-  const easyP = mid(P.easy), warm = 10, cool = 10;
+  let easyP = mid(P.easy); const warm = 10, cool = 10;
   const totalKm = (workKm, restMin) => rnd(workKm + (warm+cool+restMin)*60/easyP);
   const wrap = (name, main, km) => ({ type:'speed', name, km, text:'Warm up '+warm+' min easy. '+main+' Cool down '+cool+' min easy.' });
   const reps = (name, m, p, min, rest, lo, hi) => {
@@ -662,7 +693,7 @@ function buildPlan(s){
       b => reps(P.planned ? 'Race pace intervals' : '5K pace intervals', 1000, P.planned ? P.race : P.k5, 22*small, 2, 3, 6),
       b => reps('400 m repeats', 400, P.fast, 15*small, 1.5, 6, 12) ]
     : D <= 16 ? [
-      b => reps(P.planned ? 'Race pace intervals' : '10K pace intervals', 2000, P.planned ? P.race : s.p10, 32*small, 2, 2, 4),
+      b => reps(P.planned ? 'Race pace intervals' : '10K pace intervals', 2000, P.planned ? P.race : P.k10, 32*small, 2, 2, 4),
       b => reps('1000 m intervals', 1000, P.k5, 22*small, 2, 3, 6) ]
     : [
       b => timed('Race pace blocks', 3, D > 25 ? 16 : 13, P.race, 3, 'at race pace, '+pcu(P.race)),
@@ -712,11 +743,13 @@ function buildPlan(s){
     }) };
   };
 
+  const use = k => { P = Ps[k]; ({ blocks, top, cap } = Vs[k]); easyP = mid(P.easy); };
   const weeks = [], mon = start - weekday(start);
   for (let m = mon; m <= race; m += 7){
     const wk = { n:weeks.length+1, from:m, to:m+6, days:[], km:0 };
     for (let i = 0; i < 7; i++){
-      const d = m+i, day = { d, name:DAYS[i], work:[] };
+      const d = m+i; use(adj.filter(a => toDay(a.from) <= d).length);
+      const day = { d, name:DAYS[i], work:[] };
       wk.days.push(day);
       if (d < start){ day.out = 'Before the plan starts'; continue; }
       if (d > race){ day.out = 'After the race: rest and recover'; continue; }
@@ -737,6 +770,8 @@ function buildPlan(s){
     wk.long = Math.max(0, ...wk.days.flatMap(d => d.work.filter(w => w.type==='long').map(w => w.km)));
     weeks.push(wk);
   }
+
+  use(adj.length);
 
   /* Things a coach would point out about these choices */
   const notes = [];
@@ -832,6 +867,293 @@ const isLow = x => x.poses.every(([,p]) => figure(p).every(s => (s.dot ? [s.dot]
 const figSvg = (p, label, low) => '<svg viewBox="0 '+(low ? '38 120 58' : '0 120 96')+'" role="img" aria-label="'+label+'">'+figure(p).map(s => s.dot
   ? '<circle cx="'+s.dot[0].toFixed(1)+'" cy="'+s.dot[1].toFixed(1)+'" r="'+s.r+'" fill="'+FIG[s.c]+'"/>'
   : '<polyline points="'+s.line.map(q => q.map(n => n.toFixed(1)).join()).join(' ')+'" fill="none" stroke="'+FIG[s.c]+'" stroke-width="'+s.w+'" stroke-linecap="round" stroke-linejoin="round"/>').join('')+'</svg>';
+
+</script>
+<script>
+/* Real runs: reads export files from Garmin and Strava, compares them with the plan, and suggests changes.
+   An activity is { t:'2027-01-03T08:12' (local start), k:'r' run or 'b' body workout, km, s (seconds), b5, b10 (fastest 5K and 10K inside it, seconds) }.
+   Only these numbers are kept. Routes, names and heart rates are never stored. */
+const p2 = n => String(n).padStart(2,'0');
+const localT = ms => { const d = new Date(ms); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes()); };
+const actDay = a => toDay(a.t.slice(0,10));
+const actMin = a => actDay(a)*1440 + +a.t.slice(11,13)*60 + +a.t.slice(14,16);
+const r2 = n => Math.round(n*100)/100;
+
+function kindOf(type){
+  const t = String(type||'');
+  if (/ski|eis|ice|inline|roll|walk|wander|hik|cycl|bik|ride|rad|swim|schwimm|row/i.test(t)) return null;
+  if (/run|lauf|jog|laufen|track/i.test(t)) return 'r';
+  if (/strength|kraft|weight|gewicht|hiit|pilates|yoga|core|crossfit|workout|training|calisthen/i.test(t)) return 'b';
+  return null;
+}
+function make(t, k, km, s, best){
+  if (!t || !k || !(s > 0) || (k === 'r' && !(km >= .3))) return null;
+  if (k === 'r' && (s/km < 130 || s/km > 1500)) return null;      // a ride or a broken recording
+  const a = { t, k, km:k === 'r' ? r2(km) : 0, s:Math.round(s) };
+  if (k === 'r' && best) for (const n of [5,10]) if (best['b'+n]) a['b'+n] = Math.round(best['b'+n]);
+  return a;
+}
+/* Fastest stretch of 5 and 10 km in a track of [seconds, metres] pairs. */
+function bests(tr){
+  const out = {};
+  for (const n of [5,10]){
+    const D = n*1000; let i = 0, b = Infinity;
+    for (let j = 0; j < tr.length; j++){
+      while (i+1 < j && tr[j][1]-tr[i+1][1] >= D) i++;
+      const d = tr[j][1]-tr[i][1]; if (d >= D) b = Math.min(b, (tr[j][0]-tr[i][0])*D/d);
+    }
+    if (b < Infinity && b/n >= 150) out['b'+n] = b;
+  }
+  return out;
+}
+
+/* --- CSV --- */
+function csvRows(text){
+  text = text.replace(/^\uFEFF/, '');
+  const head = text.slice(0, text.indexOf('\n')+1 || undefined), sep = (head.match(/;/g)||[]).length > (head.match(/,/g)||[]).length ? ';' : ',';
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === sep){ row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(f); f = ''; if (row.length > 1) rows.push(row); row = []; }
+    else f += c;
+  }
+  row.push(f); if (row.length > 1) rows.push(row);
+  return rows;
+}
+function csvNum(v){
+  v = String(v||'').trim().replace(/[^\d.,]/g,''); if (!v) return NaN;
+  const c = v.lastIndexOf(','), d = v.lastIndexOf('.');
+  if (c >= 0 && d >= 0) v = c > d ? v.replace(/\./g,'').replace(',','.') : v.replace(/,/g,'');
+  else v = v.replace(',','.');
+  return parseFloat(v);
+}
+const clock = v => { const m = /^(?:(\d+):)?(\d{1,2}):(\d{2})(?:[.,]\d+)?$/.exec(String(v||'').trim()); return m ? (+m[1]||0)*3600 + +m[2]*60 + +m[3] : NaN; };
+const MONTHS = { jan:0,feb:1,mar:2,'mär':2,mrz:2,apr:3,may:4,mai:4,jun:5,jul:6,aug:7,sep:8,oct:9,okt:9,nov:10,dec:11,dez:11 };
+function csvDate(v, utc){
+  v = String(v||'').trim(); let y, mo, d, m;
+  if (m = /^(\d{4})-(\d\d)-(\d\d)/.exec(v)) [y,mo,d] = [+m[1], m[2]-1, +m[3]];
+  else if (m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(v)) [y,mo,d] = [+m[3], m[2]-1, +m[1]];
+  else if (m = /^([A-Za-zä]{3})[a-zä]*\.? (\d{1,2}),? (\d{4})/.exec(v)) [y,mo,d] = [+m[3], MONTHS[m[1].toLowerCase()], +m[2]];
+  else if (m = /^(\d{1,2})\.? ([A-Za-zä]{3})[a-zä]*\.?,? (\d{4})/.exec(v)) [y,mo,d] = [+m[3], MONTHS[m[2].toLowerCase()], +m[1]];
+  if (!y || mo == null) return null;
+  const h = /(\d{1,2}):(\d\d)(?::\d\d)?\s*([ap])?\.?m?/i.exec(v.slice(m[0].length)) || [0,12,0];
+  let H = +h[1]; if (h[3]) H = H%12 + (/p/i.test(h[3]) ? 12 : 0);
+  return utc ? localT(Date.UTC(y,mo,d,H,+h[2])) : y+'-'+p2(mo+1)+'-'+p2(d)+'T'+p2(H)+':'+p2(+h[2]);
+}
+function readCsv(text, unitKm){
+  const rows = csvRows(text), H = (rows[0]||[]).map(h => h.trim().toLowerCase());
+  const col = (...names) => { for (const n of names){ const i = H.indexOf(n); if (i >= 0) return i; } return -1; };
+  const last = (...names) => { for (const n of names){ const i = H.lastIndexOf(n); if (i >= 0) return i; } return -1; };
+  const strava = col('activity id','aktivitäts-id','aktivitäts id','aktivitaets-id') >= 0 || col('filename','dateiname') >= 0;
+  const cT = col('activity type','aktivitätstyp','aktivitätsart','art der aktivität','sportart','sport','typ','type'), cD = col('activity date','aktivitätsdatum','datum der aktivität','date','datum','start_date');
+  const cK = (strava ? last : col)('distance','distanz','strecke');
+  if (H.length < 4) throw { user:'it is not a file this planner can read' };
+  if (cD < 0 || cK < 0 || cT < 0) throw { user:'the columns were not recognised. Set Garmin Connect or Strava to English or German and export again' };
+  const cMov = last('moving time','zeit in bewegung','bewegungszeit','in bewegung'), cEl = last('elapsed time','verstrichene zeit'), cTime = col('time','zeit','gesamtzeit','dauer'), cP = col('avg pace','ø pace','durchschnittliche pace','durchschnittspace','ø tempo','durchschnittstempo'), cF = col('filename','dateiname');
+  const acts = [], days = [];
+  for (const r of rows.slice(1)){
+    const t = csvDate(r[cD], strava); if (!t) continue;
+    days.push(toDay(t.slice(0,10)));
+    const k = kindOf(r[cT]); if (!k) continue;
+    let km = csvNum(r[cK]), s;
+    if (strava){ km = km > 200 ? km/1000 : km; const n = i => i < 0 ? NaN : clock(r[i]) || parseFloat(r[i]); s = n(cMov) || n(cEl); }
+    else {
+      const raw = km; km = km > 200 ? km/1000 : km*unitKm;       // track runs are listed in metres
+      // Garmin rounds "Time" to whole minutes, so distance times pace is the more exact time.
+      const pace = clock(r[cP]);
+      s = pace > 0 && k === 'r' ? pace*(raw > 200 ? km : raw) : clock(r[cMov]) || clock(r[cEl]) || clock(r[cTime]);
+      if (!(s > 0)){ const m = /^(\d{1,2}):(\d\d)$/.exec((r[cTime]||'').trim()); if (m) s = +m[1]*3600 + +m[2]*60; }
+    }
+    const a = make(t, k, km, s); if (a){ if (cF >= 0 && r[cF]) a.file = r[cF]; acts.push(a); }
+  }
+  if (!days.length) throw { user:'it has no activities in it' };
+  let lo = Infinity, hi = -Infinity; for (const d of days){ lo = Math.min(lo,d); hi = Math.max(hi,d); }
+  return { acts, range:[lo,hi], garmin:!strava };
+}
+
+/* --- GPX and TCX --- */
+const tags = (n, name) => [...n.getElementsByTagNameNS('*', name)];
+const kid = (n, name) => { for (const c of n.children) if (c.localName === name) return c.textContent.trim(); return ''; };
+function metres(a, b){
+  const R = Math.PI/180, x = Math.sin((b[0]-a[0])*R/2), y = Math.sin((b[1]-a[1])*R/2);
+  return 12742000*Math.asin(Math.sqrt(x*x + Math.cos(a[0]*R)*Math.cos(b[0]*R)*y*y));
+}
+function readXml(text){
+  const doc = new DOMParser().parseFromString(text, 'application/xml'), root = doc.documentElement;
+  if (root.localName === 'TrainingCenterDatabase') return tags(doc,'Activity').map(a => {
+    const laps = [...a.children].filter(c => c.localName === 'Lap'); let s = 0, m = 0;
+    for (const l of laps){ s += +kid(l,'TotalTimeSeconds')||0; m += +kid(l,'DistanceMeters')||0; }
+    const tr = tags(a,'Trackpoint').map(p => [Date.parse(kid(p,'Time'))/1000, parseFloat(kid(p,'DistanceMeters'))]).filter(p => p[0] && p[1] >= 0);
+    const sp = a.getAttribute('Sport')||'';
+    return make(localT(Date.parse(kid(a,'Id') || laps[0]?.getAttribute('StartTime'))), kindOf(sp) || (/other/i.test(sp) && !m ? 'b' : null), m/1000, s, bests(tr));
+  }).filter(Boolean);
+  if (root.localName !== 'gpx') throw { user:'it is not a file this planner can read' };
+  return tags(doc,'trk').map(trk => {
+    const type = kid(trk,'type'), tr = []; let d = 0, s = 0, prev = null, t0 = null;
+    for (const p of tags(trk,'trkpt')){
+      const q = [+p.getAttribute('lat'), +p.getAttribute('lon'), Date.parse(kid(p,'time'))/1000]; if (!q[2]) continue;
+      if (prev){ const m = metres(prev,q), dt = q[2]-prev[2]; d += m; if (dt > 0 && (m/dt > .5 || dt < 5)) s += dt; } else t0 = q[2];
+      tr.push([q[2], d]); prev = q;
+    }
+    if (!t0) return null;
+    const v = d/s, k = type ? (type === '9' ? 'r' : kindOf(type)) : v > 1.7 && v < 6.5 ? 'r' : null;
+    return make(localT(t0*1000), k, d/1000, s, bests(tr));
+  }).filter(Boolean);
+}
+
+/* --- FIT, the watch's own format: only the session summary and the distance track are read --- */
+function readFit(buf){
+  const v = new DataView(buf), h = v.getUint8(0), end = Math.min(buf.byteLength, h + v.getUint32(4,true)), defs = {}, tr = [], ses = [];
+  let p = h, clockT = 0;
+  const val = (o, n, le) => { if (n === 4){ const x = v.getUint32(o,le); return x === 0xFFFFFFFF ? null : x; } if (n === 2){ const x = v.getUint16(o,le); return x === 0xFFFF ? null : x; } if (n === 1){ const x = v.getUint8(o); return x === 255 ? null : x; } return null; };
+  while (p < end){
+    const b = v.getUint8(p++);
+    if (!(b & 128) && b & 64){
+      const le = v.getUint8(p+1) === 0, d = { le, g:v.getUint16(p+2,le), f:[], size:0 }, n = v.getUint8(p+4); p += 5;
+      for (let i = 0; i < n; i++, p += 3){ d.f.push([v.getUint8(p), v.getUint8(p+1), d.size]); d.size += v.getUint8(p+1); }
+      if (b & 32){ const m = v.getUint8(p++); for (let i = 0; i < m; i++, p += 3) d.size += v.getUint8(p+1); }
+      defs[b & 15] = d; continue;
+    }
+    const d = defs[b & 128 ? (b >> 5) & 3 : b & 15]; if (!d) throw { user:'it is damaged' };
+    if (p + d.size > buf.byteLength) break;
+    const get = id => { const f = d.f.find(f => f[0] === id); return f ? val(p+f[2], f[1], d.le) : null; };
+    if (d.g === 20 || d.g === 18 || d.g === 21){ let ts = get(253); if (b & 128){ const o = b & 31; ts = (clockT & ~31) + o; if (o < (clockT & 31)) ts += 32; } if (ts) clockT = ts;
+      if (d.g === 20){ const m = get(5); if (ts && m != null) tr.push([ts, m/100]); }
+      if (d.g === 18) ses.push({ start:get(2), sport:get(5), el:get(7), s:get(8), m:get(9) }); }
+    p += d.size;
+  }
+  return ses.map(x => make(localT((x.start+631065600)*1000), x.sport === 1 ? 'r' : x.sport === 10 || (x.sport === 4 && !x.m) ? 'b' : null, (x.m||0)/100000, (x.s||x.el||0)/1000, ses.length === 1 ? bests(tr) : null)).filter(Boolean);
+}
+
+/* --- Containers --- */
+async function inflate(blob, how){
+  if (typeof DecompressionStream === 'undefined') throw { user:'this browser cannot unpack it. Unzip it first and choose the files inside' };
+  return new Response(blob.stream().pipeThrough(new DecompressionStream(how))).arrayBuffer();
+}
+async function zipList(file){
+  const tail = new DataView(await file.slice(Math.max(0, file.size-65557)).arrayBuffer()); let i = tail.byteLength-22;
+  while (i >= 0 && tail.getUint32(i,true) !== 0x06054b50) i--;
+  if (i < 0) throw { user:'the zip file is damaged' };
+  const size = tail.getUint32(i+12,true), off = tail.getUint32(i+16,true), cd = new DataView(await file.slice(off, off+size).arrayBuffer()), out = []; let p = 0;
+  while (p+46 <= cd.byteLength && cd.getUint32(p,true) === 0x02014b50){
+    const n = cd.getUint16(p+28,true), x = cd.getUint16(p+30,true), c = cd.getUint16(p+32,true);
+    const e = { name:new TextDecoder().decode(new Uint8Array(cd.buffer, p+46, n)), how:cd.getUint16(p+10,true), csize:cd.getUint32(p+20,true), at:cd.getUint32(p+42,true) };
+    e.read = async () => { const h = new DataView(await file.slice(e.at, e.at+30).arrayBuffer()), s = e.at+30+h.getUint16(26,true)+h.getUint16(28,true), b = file.slice(s, s+e.csize); return e.how === 8 ? inflate(b,'deflate-raw') : b.arrayBuffer(); };
+    out.push(e); p += 46+n+x+c;
+  }
+  return out;
+}
+/* One file of any kind, told apart by its content -> { acts, ranges } */
+async function readFile(file, opt){
+  const top = new Uint8Array(await file.slice(0,12).arrayBuffer());
+  if (top[0] === 0x50 && top[1] === 0x4B){
+    const list = (await zipList(file)).filter(e => !/(^|\/)(\._|__MACOSX)/.test(e.name)), main = list.find(e => /(^|\/)activities\.csv$/i.test(e.name) || /(^|\/)aktivitäten\.csv$/i.test(e.name)), out = { acts:[], ranges:[] };
+    if (main){
+      const r = await readFile(new Blob([await main.read()]), opt);
+      // Open only the recent run files, to find the fastest 5K and 10K in them.
+      const recent = r.acts.filter(a => a.k === 'r' && a.file && actDay(a) > opt.today-43);
+      for (const a of recent){ const e = list.find(e => e.name.endsWith(a.file)); if (e) try { const x = (await readFile(new Blob([await e.read()]), opt)).acts[0]; if (x?.b5) a.b5 = x.b5; if (x?.b10) a.b10 = x.b10; } catch {} }
+      return r;
+    }
+    const files = list.filter(e => /\.(fit|gpx|tcx|csv|gz)$/i.test(e.name)).slice(-400);
+    if (!files.length) throw { user:'the zip has no activity files in it' };
+    for (const e of files){ const r = await readFile(new Blob([await e.read()]), opt); out.acts.push(...r.acts); out.ranges.push(...r.ranges); out.garmin ||= r.garmin; }
+    return out;
+  }
+  if (top[0] === 0x1F && top[1] === 0x8B) return readFile(new Blob([await inflate(file,'gzip')]), opt);
+  if (top[8] === 0x2E && top[9] === 0x46 && top[10] === 0x49 && top[11] === 0x54) return { acts:readFit(await file.arrayBuffer()), ranges:[] };
+  const text = (await file.text()).trimStart();
+  if (text.replace(/^\uFEFF/,'').startsWith('<')) return { acts:readXml(text.replace(/^\uFEFF/,'')), ranges:[] };
+  const r = readCsv(text, opt.unitKm);
+  return { acts:r.acts, ranges:[r.range], garmin:r.garmin };
+}
+/* Adds new activities to the old ones. The same activity from two sources or two exports is kept once. */
+function mergeActs(old, add, today){
+  const out = old.map(a => ({ ...a })); let n = 0;
+  for (const { file, ...a } of add){
+    if (actDay(a) < today-400 || actDay(a) > today+1) continue;
+    const m = actMin(a), i = out.findIndex(o => o.k === a.k && Math.abs(actMin(o)-m) <= 15);
+    if (i < 0){ out.push(a); n++; } else out[i] = { ...(out[i].b5 && { b5:out[i].b5 }), ...(out[i].b10 && { b10:out[i].b10 }), ...a };
+  }
+  return { acts:out.sort((a,b) => a.t < b.t ? -1 : 1), added:n };
+}
+function mergeRanges(rs){
+  const out = [];
+  for (const [a,b] of [...rs].sort((x,y) => x[0]-y[0])){ const l = out[out.length-1]; if (l && a <= l[1]+1) l[1] = Math.max(l[1],b); else out.push([a,b]); }
+  return out;
+}
+
+/* --- What the runs say --- */
+function fitness(acts, today){
+  const runs = acts.filter(a => a.k === 'r' && actDay(a) <= today), m = runs.filter(a => actDay(a) > today-28);
+  if (!m.length) return null;
+  const est = (a,n) => Math.min(a['b'+n] || Infinity, a.km >= n*.6 || a.km >= n ? a.s*Math.pow(n/a.km, 1.06) : Infinity);
+  let t5 = Infinity, t10 = Infinity;
+  for (const a of runs) if (actDay(a) > today-43){ t5 = Math.min(t5, est(a,5)); t10 = Math.min(t10, est(a,10), est(a,5)*Math.pow(2,1.06)); }
+  const span = clamp((today-Math.min(...m.map(actDay))+1)/7, 1, 4), f = { n:m.length, longest:Math.max(...m.map(a => a.km)), weekly:m.reduce((s,a) => s+a.km, 0)/span };
+  if (t5 < Infinity){ f.p5 = Math.max(t5/5, 150); f.p10 = Math.max(t10/10, f.p5*1.02); }
+  return f;
+}
+const markKey = (d, type) => fromDay(d)+'_'+type;
+/* Writes a status on every past workout: done, short, missed, or none when the files do not cover that day. */
+function compare(plan, acts, ranges, marks, today){
+  const by = {}, covered = d => ranges.some(r => r[0] <= d && d <= r[1]);
+  for (const a of acts) (by[actDay(a)] ||= []).push({ ...a, used:false });
+  const all = plan.weeks.flatMap(w => w.days), day = new Map(all.map(d => [d.d, d])), jobs = [];
+  const runsOn = d => (by[d]||[]).filter(a => a.k === 'r' && !a.used);
+  const sum = l => l.length ? { km:l.reduce((s,a) => s+a.km, 0), s:l.reduce((s,a) => s+a.s, 0) } : null;
+  const give = (x, l, d) => { const r = sum(l); l.forEach(a => a.used = true); x.st = { s:r.km >= x.km*.85 ? 'done' : 'short', km:r.km, sec:r.s, on:d }; };
+  for (const D of all){
+    if (D.d > today || D.d < plan.start) continue;
+    const pr = D.work.filter(x => x.type !== 'body').sort((a,b) => b.km-a.km), act = runsOn(D.d).sort((a,b) => b.km-a.km);
+    pr.forEach((x,i) => { const l = i === 0 ? act.filter((_,j) => j === 0 || j >= pr.length) : act.slice(i,i+1); if (l.length) give(x, l, D.d); else jobs.push([D,x]); });
+    const b = D.work.find(x => x.type === 'body'); if (b){ const a = (by[D.d]||[]).find(a => a.k === 'b'); if (a){ a.used = true; b.st = { s:'done', sec:a.s, on:D.d }; } }
+  }
+  // A workout moved by a day or two, onto a day with no planned run, still counts.
+  for (const [D,x] of jobs){
+    for (const o of [1,-1,2,-2]){
+      const E = day.get(D.d+o); if (!E || E.d > today || E.d < plan.start || weekday(D.d)+o < 0 || weekday(D.d)+o > 6 || E.work.some(y => y.type !== 'body')) continue;
+      const l = runsOn(E.d); if (l.length){ give(x, l, E.d); break; }
+    }
+    if (!x.st && D.d < today && covered(D.d)) x.st = { s:'missed' };
+  }
+  for (const D of all) for (const x of D.work){
+    const m = D.d <= today && marks[markKey(D.d, x.type)];
+    if (m) x.st = m === 'done' ? { ...(x.st?.km ? x.st : {}), s:'done', man:true } : { s:'missed', man:true };
+  }
+  for (const D of all) D.extra = D.d >= plan.start && D.d <= today ? sum(runsOn(D.d)) : null;
+  for (const w of plan.weeks){ const l = w.days.filter(D => D.d >= plan.start).flatMap(D => (by[D.d]||[]).filter(a => a.k === 'r')); w.ran = l.length ? sum(l).km : 0; }
+}
+/* Looks at the last three weeks and says whether the coming weeks should change. */
+function review(plan, acts, fit, today){
+  const days = plan.weeks.flatMap(w => w.days), past = days.flatMap(D => D.d <= today ? D.work.filter(x => x.type !== 'body' && x.st).map(x => ({ d:D.d, x })) : []);
+  if (!past.length) return null;
+  const to = Math.max(...past.map(p => p.d)), win = past.filter(p => p.d > to-21);
+  if (win.length < 3) return { kind:'wait', text:'After at least three planned runs with a result, the planner checks whether the coming weeks still fit.' };
+  const last = plan.s.adj?.length ? toDay(plan.s.adj[plan.s.adj.length-1].from) : -Infinity;
+  const real = p => p.x.st.km || (p.x.st.man && p.x.st.s === 'done' ? p.x.km : 0);
+  const pct = win.reduce((s,p) => s+Math.min(real(p), p.x.km), 0)/win.reduce((s,p) => s+p.x.km, 0), pctT = Math.round(pct*100)+'%';
+  if (plan.race-today <= (plan.s.dist > 25 ? 21 : 14)) return { kind:'ok', text:'You ran '+pctT+' of the planned distance in the last three weeks. The race is close, so keep to the plan. Extra training now would only cost freshness.' };
+  if (today-last < 10) return { kind:'ok', text:'The coming weeks were adjusted from '+fmtDate(last)+'. Follow them for a week or two before changing anything again.' };
+  const done = Math.max(0, ...win.filter(p => !p.x.st.km).map(real), ...acts.filter(a => a.k === 'r' && actDay(a) > to-21 && actDay(a) <= today).map(a => a.km));
+  const longs = win.filter(p => p.x.type === 'long').map(p => p.x.km), was = longs.length ? Math.max(...longs) : 0;
+  const next = Math.max(0, ...days.filter(D => D.d > today).flatMap(D => D.work.filter(x => x.type === 'long').map(x => x.km)).slice(0,2));
+  const from = fromDay(today+1);
+  if (pct < .7 || (was && done < was*.8)){
+    const long = Math.min(pct < .7 ? next*.85 : next, Math.max(done, next*.5));
+    if (next && long < next*.95) return { kind:'ease', adj:{ from, long:r2(long) }, text:'You ran '+pctT+' of the planned distance in the last three weeks, and your longest run was '+plan.show(done)+'. It is safer to restart the long run at '+plan.show(long)+' instead of '+plan.show(next)+' and build up again. Regular runs get shorter too.' };
+    return { kind:'ok', text:'You ran '+pctT+' of the planned distance in the last three weeks, but your long run is still where it should be. Carry on with the plan.' };
+  }
+  const P = plan.P;
+  if (fit?.p5 && (fit.p5 < P.k5*.985 || fit.p10 < P.k10*.985)){
+    const p5 = Math.min(fit.p5, P.k5), p10 = Math.max(Math.min(fit.p10, P.k10), p5*1.02);
+    return { kind:'faster', adj:{ from, p5:r2(p5), p10:r2(p10) }, text:'You ran '+pctT+' of the planned distance, and you are getting faster. Your runs point to '+plan.pcu(p5)+' for 5K and '+plan.pcu(p10)+' for 10K. The plan now uses '+plan.pcu(P.k5)+' and '+plan.pcu(P.k10)+'.' };
+  }
+  return { kind:'ok', text:'You ran '+pctT+' of the planned distance in the last three weeks. The coming weeks still fit, so nothing needs to change.' };
+}
 
 </script>
 <script>
@@ -940,12 +1262,12 @@ window.APP = {
     box.innerHTML = '<button type="button" id="bOut">Save backup file</button><label class="btn">Open backup file<input type="file" id="bIn" accept=".json,application/json"></label>';
     document.getElementById('saved').after(box);
     document.getElementById('bOut').onclick = async () => {
-      const rows = api.all(); if (!rows.length) return api.say('Save a plan first, then you can back it up.');
-      try { await hand('Race plans backup.json', JSON.stringify({ app:'race-planner', plans:rows }, null, 1), 'application/json'); api.say('Backup file ready.'); } catch { api.say('Backup not saved.'); }
+      const rows = api.all(), runs = api.runs(); if (!rows.length && !runs.acts.length) return api.say('Save a plan first, then you can back it up.');
+      try { await hand('Race plans backup.json', JSON.stringify({ app:'race-planner', plans:rows, runs }, null, 1), 'application/json'); api.say('Backup file ready.'); } catch { api.say('Backup not saved.'); }
     };
     document.getElementById('bIn').onchange = async e => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-      let n = 0; try { n = api.merge(JSON.parse(await f.text()).plans); } catch {}
+      let n = 0; try { const b = JSON.parse(await f.text()); n = api.merge(b.plans); if (b.app === 'race-planner') api.mergeRuns(b.runs); } catch {}
       api.say(n > 0 ? n+(n > 1 ? ' plans' : ' plan')+' restored.' : n < 0 ? 'There is no room to store these plans.' : 'This is not a backup file from this planner.');
     };
   }
@@ -968,7 +1290,8 @@ const TYPES = ['speed','regular','long','body'], LABEL = { speed:'Speed workout'
 
 /* Paces in seconds per km, distances in km, whatever unit is shown. Text the person is typing stays as typed. */
 const fresh = () => ({ name:'', start:fromDay(today), startSet:false, race:fromDay(sunday(today+98)), raceSet:false, dist:'half', custom:30, unit:'km', entry:'pace', p5:330, p10:345, goal:0, longest:10,
-  week:['0001','1000','0100','0001','0000','0100','0010'], level:'high', sample:true, id:null });
+  week:['0001','1000','0100','0001','0000','0100','0010'], level:'high', adj:[], marks:{}, sample:true, id:null });
+let R = { acts:[], ranges:[] };   // imported activities, shared by all plans
 let S = fresh(), plan = null;
 
 const U = () => S.unit === 'mi' ? MI : 1;
@@ -995,6 +1318,13 @@ function fillForm(){
   document.querySelectorAll('#week input').forEach(e => e.checked = S.week[e.dataset.i][e.dataset.j] === '1');
 }
 
+const ran = r => plan.show(r.km)+(r.s||r.sec ? ' at '+plan.pcu((r.s||r.sec)/r.km) : '');
+function status(d, x){
+  if (d.d > today || d.d < plan.start) return '';
+  const t = x.st, mine = t?.man ? ' (marked by you)' : '';
+  const txt = !t ? 'Mark as done' : t.s === 'missed' ? 'Missed'+mine : t.s === 'short' ? 'Short, '+ran({ km:t.km, sec:t.sec }) : 'Done'+(t.km ? ', '+ran({ km:t.km, sec:t.sec }) : t.sec ? ', '+dur(t.sec/60) : '')+mine;
+  return '<button type="button" class="st '+(t ? t.s : '')+'" data-mark="'+markKey(d.d, x.type)+'">'+txt+(t?.on != null && t.on !== d.d ? ' on '+DAYS[weekday(t.on)] : '')+'</button>';
+}
 const dirty = () => { store.set('rtp-draft', S); };
 function render(){
   document.querySelectorAll('.u').forEach(e => e.textContent = S.unit === 'mi' ? (e.parentNode.querySelector('#goal') ? 'mile' : 'miles') : 'km');
@@ -1027,22 +1357,24 @@ function render(){
     $('bibTop').textContent = 'Not ready yet'; $('bibNum').textContent = '?'; $('bibSub').textContent = 'Check the form'; $('bibEst').textContent = bad[0];
     $('planTitle').textContent = 'Your plan'; $('planSub').textContent = 'To see your plan, fix this first: '+bad.join(' ');
     for (const k of ['chart','paces','weeks','notes']) $(k).innerHTML = '';
-    $('paces').hidden = true; $('how').hidden = true; return;
+    $('paces').hidden = $('how').hidden = $('now').hidden = true; $('undo')?.remove(); return;
   }
-  plan = buildPlan(s);
+  plan = buildPlan(s); compare(plan, R.acts, R.ranges, S.marks, today);
   const raceName = S.dist === 'custom' ? plan.distText+' race' : RACE_NAMES[S.dist];
   plan.title = raceName+', '+plan.weeks.length+(plan.weeks.length > 1 ? ' weeks' : ' week');
   $('bibTop').textContent = raceName; $('bibNum').textContent = plan.days;
   $('bibSub').textContent = (plan.days === 1 ? 'day' : 'days')+' from start to race day'; $('bibEst').textContent = plan.finLabel+' '+hms(plan.P.time);
   $('notes').innerHTML = plan.notes.length ? '<h3>Worth knowing</h3><ul>'+plan.notes.map(n => '<li>'+esc(n)+'</li>').join('')+'</ul>' : '';
   $('planTitle').textContent = nameOf();
-  $('planSub').textContent = fmtDate(plan.start,1)+' to '+fmtDate(plan.race,1)+', '+plan.weeks.length+(plan.weeks.length > 1 ? ' weeks' : ' week')+'. Bars show the running distance per week in '+(S.unit === 'mi' ? 'miles' : 'km')+', with the long run in the darker part.';
-  $('chart').innerHTML = plan.weeks.map(w => '<a href="#week-'+w.n+'" aria-label="Week '+w.n+', '+plan.show(w.km)+'"'+(w.phase === 'Race week' ? ' class="last"' : '')+'>'+Math.round(w.km/U())+'<i style="height:'+(w.km/plan.maxKm*128).toFixed(0)+'px"><s style="height:'+(w.km ? w.long/w.km*100 : 0).toFixed(0)+'%"></s></i>'+w.n+'</a>').join('');
-  $('paces').hidden = false;
+  $('planSub').textContent = fmtDate(plan.start,1)+' to '+fmtDate(plan.race,1)+', '+plan.weeks.length+(plan.weeks.length > 1 ? ' weeks' : ' week')+'. Bars show the running distance per week in '+(S.unit === 'mi' ? 'miles' : 'km')+', with the long run in the darker part.'+(plan.weeks.some(w => w.ran) ? ' The green bars are what you really ran.' : '');
+  const cur = plan.weeks.find(w => w.from <= today && today <= w.to); $('now').hidden = !cur || cur.n === 1;
+  const top = Math.max(plan.maxKm, ...plan.weeks.map(w => w.ran));
+  $('chart').innerHTML = plan.weeks.map(w => '<a href="#week-'+w.n+'" aria-label="Week '+w.n+', '+plan.show(w.km)+'"'+' class="'+(w.phase === 'Race week' ? 'last ' : '')+(w === cur ? 'now' : '')+'">'+Math.round(w.km/U())+'<div><i style="height:'+(w.km/top*128).toFixed(0)+'px"><s style="height:'+(w.km ? w.long/w.km*100 : 0).toFixed(0)+'%"></s></i>'+(w.ran ? '<i class="ran" style="height:'+(w.ran/top*128).toFixed(0)+'px"></i>' : '')+'</div>'+w.n+'</a>').join('');
+  $('paces').hidden = false; drawUndo();
   $('paces').innerHTML = plan.paceRows.map(([a,b]) => '<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
-  $('weeks').innerHTML = plan.weeks.map(w => '<article class="wk" id="week-'+w.n+'"><header><b>Week '+w.n+'</b><span>'+fmtDate(w.from)+' to '+fmtDate(w.to)+', '+w.phase.toLowerCase()+'</span><strong>'+plan.show(w.km)+'</strong></header>'+
+  $('weeks').innerHTML = plan.weeks.map(w => '<article class="wk" id="week-'+w.n+'"><header><b>Week '+w.n+'</b><span>'+fmtDate(w.from)+' to '+fmtDate(w.to)+', '+w.phase.toLowerCase()+'</span><strong>'+(w.ran ? Math.round(w.ran/U()*10)/10+' of ' : '')+plan.show(w.km)+'</strong></header>'+
     w.days.map(d => '<div class="day'+(d.work.length ? '' : ' off')+(d.d === plan.race ? ' israce' : '')+'"><span>'+d.name.slice(0,3)+'<small>'+fmtDate(d.d)+'</small></span><div>'+
-      (d.work.length ? d.work.map(x => '<div class="work"><b class="'+x.type+'">'+x.name+'</b>'+(x.ex ? '<ul>'+x.ex.map(e => '<li>'+e.name+' <span>'+e.dose+'</span></li>').join('')+'</ul>' : '<p>'+x.text+'</p>')+'</div>').join('') : (d.rest||d.out))+'</div></div>').join('')+'</article>').join('');
+      (d.work.length ? d.work.map(x => '<div class="work"><b class="'+x.type+'">'+x.name+'</b>'+(x.ex ? '<ul>'+x.ex.map(e => '<li>'+e.name+' <span>'+e.dose+'</span></li>').join('')+'</ul>' : '<p>'+x.text+'</p>')+status(d,x)+'</div>').join('') : (d.rest||d.out))+(d.extra ? '<p class="also">Also ran '+ran(d.extra)+'</p>' : '')+'</div></div>').join('')+'</article>').join('');
   const how = S.level !== 'low' && plan.exUsed.length;
   $('how').hidden = !how;
   $('moves').innerHTML = !how ? '' : plan.exUsed.map(id => { const x = EX[id]; return '<article class="move"><h3>'+x.name+'</h3>'+
@@ -1067,15 +1399,25 @@ document.querySelector('main').addEventListener('input', e => {
   else if (t.name === 'level') S.level = t.value;
   else if (t.dataset.i){ const w = [...S.week[t.dataset.i]]; w[t.dataset.j] = t.checked ? '1' : '0'; S.week[t.dataset.i] = w.join(''); }
   else return;
-  change();
+  // Paces typed by hand replace the ones from an earlier adjustment.
+  if ((k === 'p5' || k === 'p10') && S.adj.some(a => a.p5)) S.adj = S.adj.filter(a => a.long).map(({ from, long }) => ({ from, long }));
+  change(); drawRuns();
 });
 for (const k of ['p5','p10','goal']) $(k).addEventListener('blur', () => { if (S[k] > 0) $(k).value = shown(k); });
+// Tapping a status sets it by hand: done, then missed, then back to what the files say.
+$('weeks').addEventListener('click', e => {
+  const b = e.target.closest('[data-mark]'); if (!b) return;
+  const k = b.dataset.mark, m = { ...S.marks }, auto = b.classList.contains('done') && !m[k];
+  if (m[k] === 'done' || auto) m[k] = 'missed'; else if (m[k]) delete m[k]; else m[k] = 'done';
+  S.marks = m; change(); drawRuns(); document.querySelector('[data-mark="'+k+'"]')?.focus({ preventScroll:true });
+});
+$('now').onclick = () => { const w = plan?.weeks.find(w => w.from <= today && today <= w.to); if (w) $('week-'+w.n).scrollIntoView(); };
 $('chart').addEventListener('click', e => { const a = e.target.closest('a'); if (a){ e.preventDefault(); $(a.hash.slice(1)).scrollIntoView(); } });
 
 /* Saving. Private rows in the viewer's own area of the page's database; this browser only when that is not available. */
-let col = null, list = [], ready = false, armed = null;
+let runCol = null, fresher = false, col = null, list = [], ready = false, armed = null;
 const local = () => store.get('rtp-plans') || [];
-const KEEP = ['name','start','race','dist','custom','unit','entry','p5','p10','goal','longest','week','level'];
+const KEEP = ['name','start','race','dist','custom','unit','entry','p5','p10','goal','longest','week','level','adj','marks'];
 function drawSaved(){
   $('savedInfo').hidden = !!list.length && !!col;
   $('savedInfo').textContent = !ready ? 'Looking for your saved plans.' : col ? 'Nothing saved yet. Tap Save plan and it will be here on all your devices.' : APP.savedInfo ? APP.savedInfo(list.length) : list.length ? 'These are kept in this browser only.' : 'Nothing saved yet. Plans will be kept in this browser only, because you are not signed in or online saving is unavailable.';
@@ -1092,7 +1434,7 @@ async function save(asNew){
   try {
     if (col) await slow(col.doc(id).set(row), 15000);
     else { const rows = local().filter(p => p.id !== id); if (!store.set('rtp-plans', [{ id, ...row }, ...rows])) throw new Error('blocked'); list = local(); }
-    S.id = id; S.name = name; $('name').value = name; dirty(); say('Saved “'+name+'”.');
+    S.id = id; S.name = name; S.startSet = S.raceSet = true; $('name').value = name; dirty(); say('Saved “'+name+'”.');
   } catch { say('Could not save. Your entries are still here, so please try again.'); }
   $('saveNew').disabled = false; const m = $('msg').textContent; render(); drawSaved(); say(m);
 }
@@ -1104,7 +1446,7 @@ $('saved').addEventListener('click', async e => {
   if (b.dataset.open){
     const next = fresh(); for (const k of KEEP) if (p[k] !== undefined) next[k] = p[k];
     S = { ...next, week:[...next.week], id, startSet:true, raceSet:true, sample:false }; armed = null;
-    fillForm(); dirty(); render(); drawSaved(); say('Opened “'+p.name+'”.'); $('planBand').scrollIntoView(); return;
+    fillForm(); dirty(); render(); drawRuns(); drawSaved(); say('Opened “'+p.name+'”.'); $('planBand').scrollIntoView(); return;
   }
   if (armed !== id){ armed = id; drawSaved(); return; }
   armed = null;
@@ -1126,12 +1468,94 @@ async function connect(){
         list = q.docs.map(d => ({ ...d.data(), id:d.id })).sort((a,b) => (b.updated||0)-(a.updated||0));
         ok(); if (ready) drawSaved();
       }, no)), 15000);
-      col = c;
+      // One document per month of runs, and one for the periods that complete exports cover.
+      const rc = db.collection('data/users/'+me+'/lists/runs');
+      await slow(new Promise((ok, no) => rc.onSnapshot(q => {
+        const n = { acts:[], ranges:[] };
+        for (const d of q.docs){ const v = d.data(); if (d.id === 'ranges') n.ranges = (v.r||[]).map(x => x.split('/').map(toDay)); else n.acts.push(...(v.a||[])); }
+        n.acts.sort((a,b) => a.t < b.t ? -1 : 1); R = n; fresher = !q.metadata?.fromCache; ok(); if (ready){ render(); drawRuns(); }
+      }, no)), 15000);
+      runCol = rc; col = c;
     }
   } catch { col = null; }
-  if (!col) list = local();
-  ready = true; drawSaved();
+  if (!col){ list = local(); R = localRuns(); }
+  ready = true; drawSaved(); if (R.acts.length) render(); drawRuns();
 }
+
+/* Imported runs */
+const localRuns = () => { const r = store.get('rtp-runs'); return r && Array.isArray(r.acts) && Array.isArray(r.ranges) ? r : { acts:[], ranges:[] }; };
+const runDocs = r => { const m = { ranges:{ r:r.ranges.map(x => fromDay(x[0])+'/'+fromDay(x[1])) } }; for (const a of r.acts) (m['m'+a.t.slice(0,7)] ||= { a:[] }).a.push(a); return m; };
+async function saveRuns(next){
+  if (!runCol){ if (!store.set('rtp-runs', next)) throw new Error('blocked'); R = next; return; }
+  const was = runDocs(R), now = runDocs(next);
+  for (const id of new Set([...Object.keys(was), ...Object.keys(now)])){
+    if (!now[id]) await slow(runCol.doc(id).delete(), 15000);
+    else if (JSON.stringify(now[id]) !== JSON.stringify(was[id])) await slow(runCol.doc(id).set(now[id]), 15000);
+  }
+  R = next;
+}
+let advice = null, wipe = false;
+function drawRuns(){
+  $('impText').textContent = R.acts.length ? 'Import more run files' : 'Import run files';
+  $('runsDel').hidden = !R.acts.length; $('runsDel').textContent = wipe ? 'Really remove them?' : 'Remove imported runs';
+  advice = null; const f = fitness(R.acts, today), u = S.unit === 'mi' ? 'mi' : 'km', sh = km => show2(km, U(), u), pc = p => mmss(p*U())+' <small>per '+u+'</small>';
+  if (!R.acts.length){ $('fit').innerHTML = ''; return; }
+  let h = '';
+  if (f){
+    h += '<dl>'+[['Longest run, last 4 weeks', sh(f.longest)],['Running per week', sh(f.weekly)], ...(f.p5 ? [['5K pace from your runs', pc(f.p5)],['10K pace from your runs', pc(f.p10)]] : [])].map(([a,b]) => '<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>';
+    if (f.p5) h += '<p class="hint small">The two paces are estimates from your last 6 weeks. If you only ran easy, you can race faster than this.</p>';
+  } else h += '<p>There are no runs from the last 4 weeks in your files. The newest activity is from '+fmtDate(actDay(R.acts[R.acts.length-1]),1)+'.</p>';
+  const under = plan && today > plan.start+6;
+  if (f && !under){
+    const quick = f.p5 && (S.sample || f.p5 < S.p5*.99 || f.p10 < S.p10*.99), p5 = S.sample ? f.p5 : Math.min(f.p5||Infinity, S.p5), p10 = S.sample ? f.p10 : Math.min(f.p10||Infinity, S.p10);
+    if (quick || Math.abs(f.longest-S.longest) > .3){
+      advice = { form:true, longest:f.longest, ...(quick && { p5, p10:Math.max(p10, p5*1.02) }) };
+      h += '<div class="advice"><h3>Use these numbers for your plan?</h3><p>This sets your longest recent run to '+sh(f.longest)+(quick ? ' and your 5K and 10K paces to '+mmss(advice.p5*U())+' and '+mmss(advice.p10*U())+' per '+u : '. Your 5K and 10K stay as you entered them')+'.</p><div class="row"><button type="button" data-do="use">Use these numbers</button></div></div>';
+    }
+  }
+  if (plan && under){
+    advice = review(plan, R.acts, f, today);
+    if (advice) h += '<div class="advice"><h3>'+({ ease:'Make the coming weeks easier?', faster:'Update your paces?', ok:'Your coming weeks', wait:'Not enough runs yet' })[advice.kind]+'</h3><p>'+esc(advice.text)+'</p>'+(advice.adj ? '<div class="row"><button type="button" data-do="adjust">Adjust from tomorrow</button></div>' : '')+'</div>';
+  }
+  $('fit').innerHTML = h;
+}
+function drawUndo(){ $('undo')?.remove(); if (!S.adj.length) return; const a = S.adj[S.adj.length-1], p = document.createElement('p'); p.id = 'undo'; p.className = 'row'; p.style.alignItems = 'center'; p.innerHTML = '<span>Adjusted from '+fmtDate(toDay(a.from))+(a.long ? ', long run restarted at '+show2(a.long, U(), S.unit) : ', with faster paces')+'.</span><button type="button" class="ghost" data-do="undo">Undo adjustment</button>'; $('planSub').after(p); }
+document.querySelector('main').addEventListener('click', e => {
+  const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return;
+  if (what === 'undo') S.adj = S.adj.slice(0,-1);
+  else if (what === 'use' && advice?.form){ S.longest = advice.longest; if (advice.p5){ S.p5 = advice.p5; S.p10 = advice.p10; } S.sample = false; fillForm(); }
+  else if (what === 'adjust' && advice?.adj) S.adj = [...S.adj.filter(a => a.from < advice.adj.from), advice.adj];
+  else return;
+  change(); drawRuns();
+  say(what === 'undo' ? 'Adjustment removed.' : what === 'use' ? 'Your plan now uses these numbers.' : 'The coming weeks are adjusted.'); if (S.id) $('msg').textContent += ' Tap Save changes to keep it.';
+});
+$('imp').onchange = async e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  const tell = t => { $('impMsg').textContent = t; };
+  if (!ready || (runCol && !fresher)){ e.target.value = ''; tell('Still connecting to your saved data. Try again in a moment.'); return; }
+  let acts = [], ranges = [], bad = [], garmin = false;
+  for (const [i,f] of files.entries()){
+    tell('Reading '+f.name+(files.length > 1 ? ' ('+(i+1)+' of '+files.length+')' : '')+'.');
+    try { const r = await readFile(f, { unitKm:U(), today }); if (!r.acts.length && !r.ranges.length) throw { user:'it has no run or strength workout in it' }; acts.push(...r.acts); ranges.push(...r.ranges); garmin ||= !!r.garmin; }
+    catch (x) { bad.push(f.name+': '+(x?.user || 'it could not be read')+'.'); }
+  }
+  e.target.value = '';
+  let out = '';
+  if (acts.length || ranges.length){
+    const m = mergeActs(R.acts, acts, today), next = { acts:m.acts, ranges:mergeRanges([...R.ranges, ...ranges]) };
+    tell('Saving your runs.');
+    try { await saveRuns(next); const k = acts.filter(a => a.k === 'r').length;
+      out = k+(k === 1 ? ' run' : ' runs')+(acts.length > k ? ' and '+(acts.length-k)+' body workout'+(acts.length-k > 1 ? 's' : '') : '')+' read, '+m.added+' new.'+(garmin ? ' Garmin distances were read as '+(S.unit === 'mi' ? 'miles' : 'km')+'. If that is wrong, change Units above and import the file again.' : '')+(acts.length && !m.acts.length ? ' All of them are older than 13 months, so none were kept.' : ''); }
+    catch { out = 'Your runs were read but could not be saved. Please try again.'; }
+  }
+  wipe = false; render(); drawRuns(); tell([out, ...bad].filter(Boolean).join(' '));
+};
+$('runsDel').onclick = async () => {
+  if (!wipe){ wipe = true; drawRuns(); return; }
+  wipe = false; let t = 'Imported runs removed. Your plans are still here.';
+  try { await saveRuns({ acts:[], ranges:[] }); } catch { t = 'Could not remove them. Please try again.'; }
+  render(); drawRuns(); $('impMsg').textContent = t;
+};
 
 /* PDF */
 let lib = null;
@@ -1151,10 +1575,19 @@ $('pdf').onclick = async () => {
   b.disabled = !plan;
 };
 
-APP.onReady?.({ all:local, say, merge(rows){   // used by the backup file
+APP.onReady?.({ all:local, runs:localRuns, say, mergeRuns(r){
+  const ok = a => a && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(a.t) && ['r','b'].includes(a.k) && typeof a.km === 'number' && typeof a.s === 'number' && ['b5','b10'].every(k => a[k] === undefined || typeof a[k] === 'number');
+  if (!r || !Array.isArray(r.acts) || !Array.isArray(r.ranges)) return;
+  const next = { acts:mergeActs(R.acts, r.acts.filter(ok), today).acts, ranges:mergeRanges([...R.ranges, ...r.ranges.filter(x => Array.isArray(x) && x.length === 2 && x.every(Number.isInteger))]) };
+  if (store.set('rtp-runs', next)){ R = next; render(); drawRuns(); }
+}, merge(rows){   // used by the backup file
   const good = rows.filter(p => p && /^p[a-z0-9]{4,30}$/.test(p.id) && typeof p.name === 'string' && Array.isArray(p.week) && p.week.length === 7 && p.week.every(w => /^[01]{4}$/.test(w))
     && ['km','mi'].includes(p.unit) && ['low','middle','high'].includes(p.level) && ['pace','time',undefined].includes(p.entry) && (p.dist === 'custom' || p.dist in RACES)
     && toDay(p.start) && toDay(p.race) && ['custom','p5','p10','longest'].every(k => typeof p[k] === 'number') && ['number','undefined'].includes(typeof p.goal));
+  for (const p of good){
+    if (!Array.isArray(p.adj) || !p.adj.every(a => a && toDay(a.from) && ['long','p5','p10'].every(k => a[k] === undefined || a[k] > 0))) p.adj = [];
+    if (!p.marks || typeof p.marks !== 'object' || !Object.entries(p.marks).every(([k,v]) => /^[\d-]{10}_[a-z]+$/.test(k) && ['done','missed'].includes(v))) p.marks = {};
+  }
   const ids = new Set(good.map(p => p.id));
   if (good.length && !store.set('rtp-plans', [...good, ...local().filter(p => !ids.has(p.id))].sort((a,b) => (b.updated||0)-(a.updated||0)))) return -1;
   list = local(); drawSaved(); return good.length;
@@ -1162,13 +1595,13 @@ APP.onReady?.({ all:local, say, merge(rows){   // used by the backup file
 function restore(d){
   if (!d || !Array.isArray(d.week) || d.week.length !== 7) return;
   S = { ...fresh(), ...d };
-  if (!S.startSet){ S.start = fromDay(today); if (!S.raceSet) S.race = fromDay(sunday(today+98)); }
+  if (!S.startSet && !S.id){ S.start = fromDay(today); if (!S.raceSet) S.race = fromDay(sunday(today+98)); }
 }
 restore(store.get('rtp-draft'));
 fillForm(); render(); drawSaved(); connect();
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ S }));
-hot?.ready?.(d => { if (d?.S){ restore(d.S); fillForm(); render(); drawSaved(); } });
+hot?.ready?.(d => { if (d?.S){ restore(d.S); fillForm(); render(); drawRuns(); drawSaved(); } });
 setTimeout(() => { loadPdf().catch(() => {}); getDl(); }, 1500);
 }
 
